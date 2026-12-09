@@ -1,64 +1,62 @@
-# Simulador TDC
+# Credit Card Payment Simulator (Simulador TDC)
 
-Simulador TDC es una aplicación web educativa para estimar el costo de pagar una tarjeta de crédito en México. Permite capturar datos manuales del estado de cuenta, comparar escenarios de pago, visualizar una tabla de amortización, exportar resultados y revisar una gráfica de saldo contra intereses acumulados.
+An educational, browser-based product prototype that helps credit card users in Mexico understand the potential cost and duration of different repayment strategies.
 
-Este proyecto no usa backend, no requiere login y no consulta APIs externas. Todo funciona localmente en el navegador.
+## Product context
 
-## Stack
+**Problem:** Credit card statements can make it difficult to understand how monthly payments affect outstanding balances and accumulated interest.
 
-- React
-- Vite
-- TypeScript
-- Tailwind CSS
+**Target users:** Credit card holders who want to compare repayment options using their own statement information.
 
-## Instalar dependencias
+**My role:** Product Manager and AI-assisted prototype developer. I translated financial business rules into a functional product, using OpenAI Codex to support implementation and iteration.
+
+## MVP capabilities
+
+- Manual entry of credit card statement information.
+- Comparison of minimum and customized payment scenarios.
+- Amortization schedule and visualization of balances and accumulated interest.
+- Variable payments, new monthly purchases and fees.
+- Input validation, warnings and results export.
+- Local browser storage; no account, backend or external API is required.
+
+## AI-assisted development
+
+The prototype combines product definition and financial domain knowledge with AI-assisted software development. Codex supported the translation of requirements into code and iterative implementation. The application itself is a deterministic calculator, not an AI prediction system.
+
+## Technical stack
+
+React, TypeScript, Vite and Tailwind CSS.
+
+The calculation logic is separated from presentation components. All calculations run in the browser.
+
+## Run locally
 
 ```bash
 npm install
-```
-
-## Correr en local
-
-```bash
 npm run dev
 ```
 
-Por defecto, Vite levanta la app en:
-
-```text
-http://localhost:4173/
-```
-
-También puede estar disponible en la IP local de la red, por ejemplo:
-
-```text
-http://192.168.x.x:4173/
-```
-
-## Crear build de producción
+Open http://localhost:4173/.
 
 ```bash
 npm run build
-```
-
-El build se genera en la carpeta `dist/`.
-
-## Vista previa del build
-
-```bash
 npm run preview
 ```
 
-## GitHub Pages
+The production build is generated in `dist/`. The project is configured for deployment under `/simulador-tdc/` on GitHub Pages.
 
-El proyecto está configurado para publicarse bajo el path:
+## Product validation scenarios
 
-```text
-/simulador-tdc/
-```
+Examples of scenarios to validate include zero or invalid inputs, payments that do not cover interest, variable payments and differences between repayment strategies. These are proposed acceptance scenarios, not a claim of completed automated testing.
 
-La configuración está en `vite.config.ts`. En desarrollo usa `/`; en build usa `/simulador-tdc/`.
+## Future opportunities
 
-## Aviso educativo
+- Expand automated tests for financial calculation edge cases.
+- Improve accessibility and add an English-language interface.
+- Gather user feedback on clarity and usefulness.
 
-Este simulador es informativo y educativo. Para mayor precisión, usa los datos de tu estado de cuenta. Los bancos pueden calcular intereses con reglas específicas según fechas, saldos promedio, comisiones, promociones y movimientos. Los resultados no sustituyen información oficial del banco ni asesoría financiera.
+## Educational disclaimer
+
+This prototype provides estimates for educational purposes. Actual bank calculations may vary based on statement dates, average balances, fees, promotions and transactions. Results do not replace official bank information or financial advice.
+
+The interface is currently in Spanish.
